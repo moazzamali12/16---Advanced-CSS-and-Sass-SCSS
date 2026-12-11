@@ -1,0 +1,147 @@
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+	margin: 0;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SHARED PARTS (used in more than one section)
+   ========================================================================== */
+.panel {
+	container-type: inline-size;
+	background: var(--box);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: var(--space-5);
+	scroll-margin-top: 7rem;
+}
+
+@container (max-width: 30rem) {
+	.info {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.info dd {
+		margin-bottom: var(--space-3);
+	}
+}
+
+.panel__title {
+	font-size: var(--text-lg);
+	margin-bottom: var(--space-4);
+}
+
+.btn {
+	font: inherit;
+	font-weight: 600;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--accent);
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--on-accent);
+	cursor: pointer;
+}
+
+.btn--outline {
+	background: transparent;
+	color: var(--accent);
+}
+
+.btn:hover:not(:disabled) {
+	opacity: 0.85;
+}
+
+.btn--outline:hover:not(:disabled) {
+	background: var(--accent-light);
+	color: var(--accent);
+}
+
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.btn--loading::before {
+	content: "";
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	margin-right: var(--space-2);
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	vertical-align: -0.1em;
+	animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 0.5rem 0.75rem;
+	width: 100%;
+}
+
+/* Label + value pairs: profile, application status, modal */
+.info {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.5rem 1.5rem;
+}
+
+.info dt {
+	color: var(--muted);
+}
+
+.info dd {
+	font-weight: 600;
+}
+
+.error {
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--accent);
+	border-radius: var(--radius);
+	background: var(--accent-light);
+	font-weight: 600;
+}

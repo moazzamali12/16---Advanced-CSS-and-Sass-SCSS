@@ -1,0 +1,26 @@
+{
+	"profile": {
+		"name": "Moazzam Ali",
+		"role": "Software Developer Intern",
+		"email": "moazzamali1212@gmail.com",
+		"start": "2026-11-01"
+	},
+	"assignments": [
+		{ "id": 1, "title": "HTML Forms and Validation", "description": "Build and validate a signup form.", "status": "done", "due": "2026-12-02", "progress": 100 },
+		{ "id": 2, "title": "CSS Flexbox and Grid", "description": "Create responsive layouts.", "status": "done", "due": "2026-12-04", "progress": 100 },
+		{ "id": 3, "title": "JavaScript Fundamentals", "description": "Practice functions, arrays and objects.", "status": "done", "due": "2026-12-06", "progress": 100 },
+		{ "id": 4, "title": "Modern JavaScript and Async", "description": "Use fetch, promises and async/await.", "status": "in-progress", "due": "2026-12-09", "progress": 60 },
+		{ "id": 5, "title": "Browser APIs Dashboard", "description": "Build the intern dashboard with Vanilla JS.", "status": "in-progress", "due": "2026-12-12", "progress": 30 },
+		{ "id": 6, "title": "Final Project Planning", "description": "Plan the final project scope.", "status": "pending", "due": "2026-12-20", "progress": 0 }
+	],
+	"notifications": [
+		{ "id": 1, "message": "New assignment added: Browser APIs Dashboard" },
+		{ "id": 2, "message": "Reminder: Modern JavaScript and Async is due soon" },
+		{ "id": 3, "message": "Your interview has been scheduled" }
+	],
+	"application": {
+		"position": "Frontend Intern",
+		"stage": "Interview",
+		"updated": "2026-12-05"
+	}
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Intern Dashboard</title>
+		<link rel="stylesheet" href="./css/style.css" />
+	</head>
+
+	<body>
+		<div class="layout">
+			<!-- Sidebar -->
+			<aside class="sidebar" id="sidebar">
+				<p class="sidebar__brand">Bloomrix</p>
+
+				<div class="sidebar__user">
+					<strong id="side-name"></strong>
+					<span id="side-role"></span>
+				</div>
+
+				<p class="sidebar__heading">Quick filters</p>
+				<nav class="sidebar__nav" aria-label="Quick filters">
+					<a class="sidebar__link" href="?status=all#assignments">All assignments</a>
+					<a class="sidebar__link" href="?status=pending#assignments">Pending</a>
+					<a class="sidebar__link" href="?status=in-progress#assignments">In progress</a>
+					<a class="sidebar__link" href="?status=done#assignments">Done</a>
+				</nav>
+			</aside>
+			<div class="backdrop" id="backdrop" hidden></div>
+
+			<div class="layout__main">
+				<!-- HEADER: title, section links, theme button -->
+				<header class="topbar">
+
+					<button type="button" id="menu-btn" class="btn btn--outline topbar__menu" aria-controls="sidebar" aria-expanded="false">Menu</button>
+					<nav class="topbar__nav" aria-label="Dashboard sections">
+						<a class="topbar__link" href="#profile">Profile</a>
+						<a class="topbar__link" href="#assignments">Assignments</a>
+						<a class="topbar__link" href="#progress">Progress</a>
+						<a class="topbar__link" href="#notifications">Notifications</a>
+						<a class="topbar__link" href="#application-status">Application Status</a>
+					</nav>
+
+					<button type="button" id="theme-btn" class="btn btn--outline" aria-pressed="false">Toggle theme</button>
+
+				</header>
+
+				<main class="page">
+
+					<div class="page-head">
+						<h1 class="page-head__title">Intern Dashboard</h1>
+						<p class="page-head__text">Your profile, assignments and application in one place.</p>
+					</div>
+
+					<section class="summary" aria-label="Summary">
+						<div class="stat-card"><strong class="stat-card__value" id="prog-total">0</strong><span class="stat-card__label">Total</span></div>
+						<div class="stat-card"><strong class="stat-card__value" id="prog-pending">0</strong><span class="stat-card__label">Pending</span></div>
+						<div class="stat-card"><strong class="stat-card__value" id="prog-doing">0</strong><span class="stat-card__label">In progress</span></div>
+						<div class="stat-card"><strong class="stat-card__value" id="prog-done">0</strong><span class="stat-card__label">Done</span></div>
+					</section>
+
+					<!-- Shown by JS when data fails to load -->
+					<p id="error-msg" class="error" role="alert" hidden></p>
+
+					<!-- 1. PROFILE -->
+					<section id="profile" class="panel" aria-labelledby="profile-title">
+
+						<h2 id="profile-title" class="panel__title">Profile</h2>
+						<dl class="info">
+							<dt>Name</dt>
+							<dd id="prof-name"></dd>
+							<dt>Role</dt>
+							<dd id="prof-role"></dd>
+							<dt>Email</dt>
+							<dd id="prof-email"></dd>
+							<dt>Start date</dt>
+							<dd id="prof-start"></dd>
+							<dt>Session started</dt>
+							<dd id="prof-session"></dd>
+						</dl>
+
+					</section>
+
+					<!-- 2. ASSIGNMENTS -->
+					<section id="assignments" class="panel" aria-labelledby="assignments-title">
+
+						<h2 id="assignments-title" class="panel__title">Assignments</h2>
+
+						<div class="asg-tools">
+							<input id="asg-search" type="search" placeholder="Search assignments..." aria-label="Search assignments" />
+							<select id="asg-filter" aria-label="Filter by status">
+								<option value="all">All</option>
+								<option value="pending">Pending</option>
+								<option value="in-progress">In progress</option>
+								<option value="done">Done</option>
+							</select>
+						</div>
+
+						<div class="table-wrap">
+							<table class="table">
+								<caption class="visually-hidden">Assignments</caption>
+								<thead>
+									<tr>
+										<th class="table__head" scope="col">Title</th>
+										<th class="table__head" scope="col">Status</th>
+										<th class="table__head" scope="col">Due</th>
+										<th class="table__head" scope="col">Progress</th>
+										<th class="table__head" scope="col"><span class="visually-hidden">Actions</span></th>
+									</tr>
+								</thead>
+								<tbody id="asg-list"></tbody>
+							</table>
+						</div>
+						<p id="asg-empty" class="asg-empty" hidden>No assignments found.</p>
+
+						<template id="asg-template">
+							<tr class="table__row">
+								<td class="table__cell" data-col="title"></td>
+								<td class="table__cell"><span class="badge"></span></td>
+								<td class="table__cell" data-col="due"></td>
+								<td class="table__cell">
+									<div class="progress" role="progressbar" aria-label="Assignment progress" aria-valuemin="0" aria-valuemax="100">
+										<div class="progress__fill"></div>
+									</div>
+								</td>
+								<td class="table__cell"><button type="button" class="btn btn--outline asg-more">View details</button></td>
+							</tr>
+						</template>
+
+					</section>
+
+					<!-- 3. PROGRESS -->
+					<section id="progress" class="panel" aria-labelledby="progress-title">
+
+						<h2 id="progress-title" class="panel__title">Progress</h2>
+
+						<p class="prog-label"><span>Overall progress</span><span id="prog-percent">0%</span></p>
+						<div class="progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
+							<div class="progress__fill" id="prog-fill" style="width: 0%"></div>
+						</div>
+
+					</section>
+
+					<!-- 4. NOTIFICATIONS -->
+					<section id="notifications" class="panel" aria-labelledby="notifications-title">
+						<h2 id="notifications-title" class="panel__title">Notifications</h2>
+						<ul id="note-list" class="note-list"></ul>
+					</section>
+
+					<!-- 5. APPLICATION STATUS -->
+					<section id="application-status" class="panel" aria-labelledby="application-title">
+
+						<h2 id="application-title" class="panel__title">Application Status</h2>
+
+						<dl class="info">
+							<dt>Position</dt>
+							<dd id="stat-position"></dd>
+							<dt>Stage</dt>
+							<dd id="stat-stage"></dd>
+							<dt>Last updated</dt>
+							<dd id="stat-updated"></dd>
+						</dl>
+
+						<form id="app-form" class="app-form">
+							<h3>Update application</h3>
+
+							<div class="field">
+								<label for="app-name">Full name</label>
+								<input id="app-name" class="field__input" name="name" type="text" required aria-describedby="app-name-error" />
+								<p class="field__error" id="app-name-error">Please enter your full name.</p>
+							</div>
+
+							<div class="field">
+								<label for="app-email">Email</label>
+								<input id="app-email" class="field__input" name="email" type="email" required aria-describedby="app-email-error" />
+								<p class="field__error" id="app-email-error">Please enter a valid email address.</p>
+							</div>
+
+							<div class="field">
+								<label for="app-position">Position</label>
+								<input id="app-position" class="field__input" name="position" type="text" required aria-describedby="app-position-error" />
+								<p class="field__error" id="app-position-error">Please enter a position.</p>
+							</div>
+
+							<div class="field">
+								<label for="app-stage">Stage</label>
+								<select id="app-stage" name="stage">
+									<option value="Applied">Applied</option>
+									<option value="Assessment">Assessment</option>
+									<option value="Interview">Interview</option>
+									<option value="Offer">Offer</option>
+								</select>
+							</div>
+
+							<div class="field">
+								<label for="app-note">Note</label>
+								<textarea id="app-note" name="note" rows="3"></textarea>
+							</div>
+
+							<button type="submit" class="btn">Save</button>
+						</form>
+
+					</section>
+
+				</main>
+
+			</div>
+
+		</div>
+
+		<!-- MODAL: assignment details -->
+		<dialog id="modal" class="modal" aria-labelledby="modal-title">
+			<h2 id="modal-title"></h2>
+			<p id="modal-desc"></p>
+			<dl class="info">
+				<dt>Status</dt>
+				<dd id="modal-status"></dd>
+				<dt>Due date</dt>
+				<dd id="modal-due"></dd>
+				<dt>Progress</dt>
+				<dd id="modal-progress"></dd>
+			</dl>
+			<button type="button" id="modal-close" class="btn">Close</button>
+		</dialog>
+
+		<!----------- TOASTS ----------->
+		<div id="toasts" class="toasts" aria-live="polite"></div>
+
+		<script src="./script.js" defer></script>
+	</body>
+</html>

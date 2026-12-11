@@ -1,0 +1,12 @@
+@mixin respond-to($min-width) {
+  @media (min-width: $min-width) {
+    @content;
+  }
+}
+
+@mixin focus-ring($offset: 2px, $color: var(--accent)) {
+  &:focus-visible {
+    outline: 3px solid $color;
+    outline-offset: $offset;
+  }
+}
